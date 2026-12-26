@@ -53,10 +53,13 @@
 <div id="settings-modal">
   <div class="modal-content">
     <h2>Настройки ролки</h2>
+    <label>Ваш ключ Pollinations (sk_...)</label>
+    <input type="password" id="api-key" placeholder="Вставьте ключ sk_...">
     <label>Модель нейросети</label>
     <select id="model">
+      <option value="openai/gpt-5.4-nano">GPT-5.4 Nano (Быстрая бесплатная)</option>
       <option value="mistral">Mistral (Для длинных постов)</option>
-      <option value="openai">OpenAI (Умная)</option>
+      <option value="openai">OpenAI (Стандартная)</option>
       <option value="deepseek">DeepSeek (Подробная)</option>
     </select>
     <label>Имя персонажа</label>
@@ -72,7 +75,8 @@
 <script>
   let messages = JSON.parse(localStorage.getItem('rp_messages')) || [];
   let config = JSON.parse(localStorage.getItem('rp_config')) || {
-    model: 'mistral',
+    apiKey: '',
+    model: 'openai/gpt-5.4-nano',
     charName: 'Найтмер',
     userName: 'Элизабет',
     sysPrompt: 'Ты отыгрываешь роль. Пиши большие, атмосферные посты как главы в книге. Выделяй действия звездочками *вот так*.'
@@ -80,6 +84,7 @@
 
   function init() {
     document.getElementById('header-name').innerText = config.charName;
+    if (!config.apiKey) openSettings();
     renderMessages();
   }
 
@@ -100,7 +105,8 @@
   }
 
   function openSettings() {
-    document.getElementById('model').value = config.model || 'mistral';
+    document.getElementById('api-key').value = config.apiKey || '';
+    document.getElementById('model').value = config.model || 'openai/gpt-5.4-nano';
     document.getElementById('char-name').value = config.charName;
     document.getElementById('user-name').value = config.userName;
     document.getElementById('sys-prompt').value = config.sysPrompt;
@@ -109,6 +115,7 @@
 
   function saveSettings() {
     config = {
+      apiKey: document.getElementById('api-key').value.trim(),
       model: document.getElementById('model').value,
       charName: document.getElementById('char-name').value.trim() || 'Найтмер',
       userName: document.getElementById('user-name').value.trim() || 'Элизабет',
@@ -143,12 +150,15 @@
 
     const systemMessage = `Твое имя: ${config.charName}. Имя собеседника: ${config.userName}. Инструкция: ${config.sysPrompt}`;
     const apiMessages = [{ role: 'system', content: systemMessage }, ...messages.slice(-10)];
-    const apiUrl = 'https://' + 'text.pollinations.ai' + '/openai';
+    const apiUrl = 'https://' + 'gen.pollinations.ai' + '/v1/chat/completions';
 
     try {
       const response = await fetch(apiUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + config.apiKey
+        },
         body: JSON.stringify({
           model: config.model,
           messages: apiMessages
@@ -156,13 +166,16 @@
       });
 
       const data = await response.json();
-      const reply = data.choices?.[0]?.message?.content || 'Пустой ответ от сервера.';
+      if (!response.ok) {
+        throw new Error(data.error?.message || `Ошибка ${response.status}`);
+      }
+      const reply = data.choices?.[0]?.message?.content || 'Пустой ответ.';
       
       messages.push({ role: 'assistant', content: reply });
       localStorage.setItem('rp_messages', JSON.stringify(messages));
       renderMessages();
     } catch (e) {
-      messages.push({ role: 'assistant', content: '⚠️ Ошибка связи с сервером. Попробуйте нажать отправить ещё раз.' });
+      messages.push({ role: 'assistant', content: `⚠️ ${e.message}` });
       renderMessages();
     } finally {
       typing.style.display = 'none';
