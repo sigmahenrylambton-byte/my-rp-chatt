@@ -2,231 +2,162 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>RP Chat</title>
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
-  :root { --bg: #121212; --surface: #1e1e1e; --primary: #7c4dff; --text: #e0e0e0; --text-muted: #9e9e9e; --user-msg: #2b2347; --bot-msg: #242424; }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-  body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-  header { background: var(--surface); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2c2c2c; }
-  .char-info h1 { font-size: 17px; }
-  .char-info span { font-size: 12px; color: #4caf50; }
-  .header-btns button { background: none; border: none; color: var(--text); font-size: 20px; margin-left: 12px; cursor: pointer; }
-  #chat-box { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-  
-  .msg-wrap { display: flex; flex-direction: column; max-width: 88%; }
-  .msg-wrap.user { align-self: flex-end; align-items: flex-end; }
-  .msg-wrap.bot { align-self: flex-start; align-items: flex-start; }
-  
-  .msg { padding: 10px 14px; border-radius: 16px; line-height: 1.45; font-size: 15px; white-space: pre-wrap; word-wrap: break-word; width: 100%; }
-  .msg-wrap.user .msg { background: var(--user-msg); border-bottom-right-radius: 4px; }
-  .msg-wrap.bot .msg { background: var(--bot-msg); border-bottom-left-radius: 4px; }
-  .msg em { color: #b39ddb; font-style: italic; }
-
-  .msg-actions { display: flex; gap: 8px; align-items: center; margin-top: 4px; padding: 0 4px; }
-  .msg-actions button { background: #1e1e1e; border: 1px solid #333; color: var(--text-muted); border-radius: 8px; padding: 3px 8px; font-size: 12px; cursor: pointer; }
-  .msg-actions button:active { background: #333; color: white; }
-  .swipe-counter { font-size: 12px; color: var(--text-muted); }
-
-  .edit-area { width: 100%; min-width: 260px; background: #2a2a2a; color: var(--text); border: 1px solid var(--primary); border-radius: 12px; padding: 10px; font-size: 15px; line-height: 1.4; resize: vertical; min-height: 100px; outline: none; }
-  .edit-btns { display: flex; gap: 8px; margin-top: 6px; }
-  .edit-btns button { padding: 6px 12px; border-radius: 8px; border: none; font-size: 13px; cursor: pointer; font-weight: 600; }
-  .btn-save { background: var(--primary); color: white; }
-  .btn-cancel { background: #333; color: var(--text); }
-
-  .typing { font-size: 13px; color: var(--text-muted); padding: 0 16px 8px; display: none; }
-  .input-area { background: var(--surface); padding: 10px 12px; display: flex; gap: 8px; align-items: flex-end; border-top: 1px solid #2c2c2c; }
-  textarea#user-input { flex: 1; background: #2a2a2a; color: var(--text); border: none; border-radius: 20px; padding: 10px 16px; font-size: 15px; resize: none; max-height: 120px; outline: none; }
-  #send-btn { background: var(--primary); color: white; border: none; width: 42px; height: 42px; border-radius: 50%; font-size: 18px; cursor: pointer; flex-shrink: 0; }
-
-  #settings-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; padding: 16px; z-index: 100; }
-  .modal-content { background: var(--surface); width: 100%; max-width: 450px; border-radius: 16px; padding: 20px; max-height: 90dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-  label { font-size: 13px; color: var(--text-muted); margin-bottom: -8px; }
-  input, select, .modal-content textarea { width: 100%; background: #2a2a2a; color: var(--text); border: 1px solid #3c3c3c; border-radius: 10px; padding: 10px; font-size: 14px; outline: none; }
-  .modal-content textarea { min-height: 90px; }
-  .save-btn { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#121212;color:#e0e0e0;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{background:#1e1e1e;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2c2c2c}
+h1{font-size:17px}
+.st{font-size:12px;color:#4caf50}
+.hb button{background:none;border:none;color:#e0e0e0;font-size:20px;margin-left:12px;cursor:pointer}
+#box{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.w{display:flex;flex-direction:column;max-width:88%}
+.w.u{align-self:flex-end;align-items:flex-end}
+.w.b{align-self:flex-start;align-items:flex-start}
+.m{padding:10px 14px;border-radius:16px;line-height:1.45;font-size:15px;white-space:pre-wrap;word-wrap:break-word;width:100%}
+.w.u .m{background:#2b2347;border-bottom-right-radius:4px}
+.w.b .m{background:#242424;border-bottom-left-radius:4px}
+.m em{color:#b39ddb;font-style:italic}
+.ac{display:flex;gap:8px;align-items:center;margin-top:4px}
+.ac button{background:#1e1e1e;border:1px solid #333;color:#9e9e9e;border-radius:8px;padding:3px 8px;font-size:12px;cursor:pointer}
+.ea{width:100%;min-width:250px;background:#2a2a2a;color:#e0e0e0;border:1px solid #7c4dff;border-radius:12px;padding:10px;font-size:15px;min-height:90px;outline:none}
+.eb{display:flex;gap:8px;margin-top:6px}
+.eb button{padding:6px 12px;border-radius:8px;border:none;font-size:13px;cursor:pointer;color:#fff;background:#7c4dff}
+.eb .c{background:#333}
+#tp{font-size:13px;color:#9e9e9e;padding:0 16px 8px;display:none}
+.ia{background:#1e1e1e;padding:10px 12px;display:flex;gap:8px;align-items:flex-end;border-top:1px solid #2c2c2c}
+#in{flex:1;background:#2a2a2a;color:#e0e0e0;border:none;border-radius:20px;padding:10px 16px;font-size:15px;resize:none;max-height:120px;outline:none}
+#sb{background:#7c4dff;color:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer;flex-shrink:0}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;justify-content:center;align-items:center;padding:16px;z-index:100}
+.mc{background:#1e1e1e;width:100%;max-width:450px;border-radius:16px;padding:20px;max-height:90dvh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+label{font-size:13px;color:#9e9e9e;margin-bottom:-6px}
+input,select,.mc textarea{width:100%;background:#2a2a2a;color:#e0e0e0;border:1px solid #3c3c3c;border-radius:10px;padding:10px;font-size:14px;outline:none}
+.mc textarea{min-height:90px}
+.sv{background:#7c4dff;color:#fff;border:none;padding:12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="char-info">
-    <h1 id="header-name">Найтмер</h1>
-    <span>● в сети</span>
-  </div>
-  <div class="header-btns">
-    <button onclick="clearChat()" title="Очистить весь чат">🗑️</button>
-    <button onclick="openSettings()" title="Настройки">⚙️</button>
-  </div>
+<div><h1 id="hn">Найтмер</h1><span class="st">● в сети</span></div>
+<div class="hb"><button id="cb">🗑️</button><button id="ob">⚙️</button></div>
 </header>
-
-<div id="chat-box"></div>
-<div class="typing" id="typing">Пишет пост...</div>
-
-<div class="input-area">
-  <textarea id="user-input" rows="1" placeholder="Напишите действие или фразу..." oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
-  <button id="send-btn" onclick="sendMessage()">➤</button>
+<div id="box"></div>
+<div id="tp">Пишет пост...</div>
+<div class="ia">
+<textarea id="in" rows="1" placeholder="Напишите действие или фразу..."></textarea>
+<button id="sb">➤</button>
 </div>
-
-<div id="settings-modal">
-  <div class="modal-content">
-    <h2>Настройки ролки</h2>
-    <label>Ваш ключ Pollinations (sk_...)</label>
-    <input type="password" id="api-key" placeholder="Вставьте ключ sk_...">
-    <label>Модель нейросети</label>
-    <select id="model">
-      <option value="openai/gpt-5.4-nano">GPT-5.4 Nano (Быстрая бесплатная)</option>
-      <option value="openai">OpenAI (Стандартная)</option>
-      <option value="mistral">Mistral (Для длинных постов)</option>
-      <option value="deepseek">DeepSeek (Подробная)</option>
-    </select>
-    <label>Имя персонажа</label>
-    <input type="text" id="char-name">
-    <label>Ваше имя</label>
-    <input type="text" id="user-name">
-    <label>Характер и сюжет</label>
-    <textarea id="sys-prompt"></textarea>
-    <button class="save-btn" onclick="saveSettings()">Сохранить и закрыть</button>
-  </div>
+<div id="md">
+<div class="mc">
+<h2>Настройки ролки</h2>
+<label>Ваш ключ Pollinations (sk_...)</label>
+<input type="password" id="ak" placeholder="sk_...">
+<label>Модель нейросети</label>
+<select id="ml">
+<option value="openai/gpt-5.4-nano">GPT-5.4 Nano (Быстрая бесплатная)</option>
+<option value="openai">OpenAI (Стандартная)</option>
+<option value="mistral">Mistral (Для длинных постов)</option>
+<option value="deepseek">DeepSeek (Подробная)</option>
+</select>
+<label>Имя персонажа</label><input type="text" id="cn">
+<label>Ваше имя</label><input type="text" id="un">
+<label>Характер и сюжет</label><textarea id="sp"></textarea>
+<button class="sv" id="sv">Сохранить и закрыть</button>
 </div>
-
+</div>
 <script>
-  let rawMessages = JSON.parse(localStorage.getItem('rp_messages')) || [];
-  let messages = rawMessages.map(m => {
-    if (!m.variants) return { role: m.role, variants: [m.content], current: 0 };
-    return m;
-  });
+let raw=JSON.parse(localStorage.getItem('rp_messages'))||[];
+let msgs=raw.map(m=>m.variants?m:{role:m.role,variants:[m.content],current:0});
+let ed=-1;
+let cfg=JSON.parse(localStorage.getItem('rp_config'))||{apiKey:'',model:'openai/gpt-5.4-nano',charName:'Найтмер',userName:'Элизабет',sysPrompt:'Пиши большие атмосферные посты. Выделяй действия звездочками *вот так*.'};
+const save=()=>localStorage.setItem('rp_messages',JSON.stringify(msgs));
+const fmt=t=>String(t||'').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*(.*?)\*/g,'<em>*$1*</em>');
 
-  let editingIndex = -1;
-
-  let config = JSON.parse(localStorage.getItem('rp_config')) || {
-    apiKey: '',
-    model: 'openai/gpt-5.4-nano',
-    charName: 'Найтмер',
-    userName: 'Элизабет',
-    sysPrompt: 'Ты отыгрываешь роль. Пиши большие, атмосферные посты как главы в книге. Выделяй действия звездочками *вот так*.'
-  };
-
-  function saveToStorage() {
-    localStorage.setItem('rp_messages', JSON.stringify(messages));
-  }
-
-  function init() {
-    document.getElementById('header-name').innerText = config.charName;
-    if (!config.apiKey) openSettings();
-    renderMessages();
-  }
-
-  function formatText(text) {
-    return text.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\*(.*?)\*/g, '<em>*$1*</em>');
-  }
-
-  function renderMessages() {
-    const box = document.getElementById('chat-box');
-    box.innerHTML = '';
-
-    messages.forEach((m, idx) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'msg-wrap ' + (m.role === 'user' ? 'user' : 'bot');
-
-      const currentText = m.variants[m.current] || '';
-
-      if (editingIndex === idx) {
-        const ta = document.createElement('textarea');
-        ta.className = 'edit-area';
-        ta.id = 'edit-box-' + idx;
-        ta.value = currentText;
-        wrap.appendChild(ta);
-
-        const btns = document.createElement('div');
-        btns.className = 'edit-btns';
-        btns.innerHTML = `
-          <button class="btn-save" onclick="saveEdit(${idx})">Сохранить</button>
-          <button class="btn-cancel" onclick="cancelEdit()">Отмена</button>
-        `;
-        wrap.appendChild(btns);
-      } else {
-        const div = document.createElement('div');
-        div.className = 'msg';
-        div.innerHTML = formatText(currentText);
-        wrap.appendChild(div);
-
-        const actions = document.createElement('div');
-        actions.className = 'msg-actions';
-
-        if (m.role === 'assistant' && m.variants.length > 1) {
-          actions.innerHTML += `
-            <button onclick="swipe(${idx}, -1)" ${m.current === 0 ? 'disabled' : ''}>◀</button>
-            <span class="swipe-counter">${m.current + 1}/${m.variants.length}</span>
-            <button onclick="swipe(${idx}, 1)" ${m.current === m.variants.length - 1 ? 'disabled' : ''}>▶</button>
-          `;
-        }
-
-        if (m.role === 'assistant' && idx === messages.length - 1) {
-          actions.innerHTML += `<button onclick="regenerate()" title="Новый вариант">🔄</button>`;
-        }
-
-        actions.innerHTML += `<button onclick="startEdit(${idx})" title="Редактировать">✏️</button>`;
-        actions.innerHTML += `<button onclick="deleteMsg(${idx})" title="Удалить пост">✕</button>`;
-
-        wrap.appendChild(actions);
+function draw(){
+  const b=document.getElementById('box');
+  b.innerHTML='';
+  msgs.forEach((m,i)=>{
+    const w=document.createElement('div');
+    w.className='w '+(m.role==='user'?'u':'b');
+    const txt=m.variants[m.current]||'';
+    if(ed===i){
+      w.innerHTML=`<textarea class="ea" id="eb${i}">${txt}</textarea><div class="eb"><button onclick="se(${i})">Сохранить</button><button class="c" onclick="ce()">Отмена</button></div>`;
+    }else{
+      const d=document.createElement('div');
+      d.className='m';
+      d.innerHTML=fmt(txt);
+      w.appendChild(d);
+      const a=document.createElement('div');
+      a.className='ac';
+      if(m.role==='assistant'&&m.variants.length>1){
+        a.innerHTML+=`<button onclick="sw(${i},-1)" ${m.current===0?'disabled':''}>◀</button><span style="font-size:12px;color:#9e9e9e">${m.current+1}/${m.variants.length}</span><button onclick="sw(${i},1)" ${m.current===m.variants.length-1?'disabled':''}>▶</button>`;
       }
-
-      box.appendChild(wrap);
-    });
-
-    if (editingIndex === -1) {
-      box.scrollTop = box.scrollHeight;
+      if(m.role==='assistant'&&i===msgs.length-1) a.innerHTML+=`<button onclick="rg()">🔄</button>`;
+      a.innerHTML+=`<button onclick="ed=${i};draw()">✏️</button><button onclick="dl(${i})">✕</button>`;
+      w.appendChild(a);
     }
-  }
+    b.appendChild(w);
+  });
+  if(ed===-1)b.scrollTop=b.scrollHeight;
+}
+window.se=i=>{const v=document.getElementById('eb'+i).value.trim();if(v){msgs[i].variants[msgs[i].current]=v;save()}ed=-1;draw()};
+window.ce=()=>{ed=-1;draw()};
+window.dl=i=>{if(confirm('Удалить пост?')){msgs.splice(i,1);save();draw()}};
+window.sw=(i,d)=>{const n=msgs[i].current+d;if(n>=0&&n<msgs[i].variants.length){msgs[i].current=n;save();draw()}};
 
-  function startEdit(idx) {
-    editingIndex = idx;
-    renderMessages();
-  }
+async function ask(sl){
+  document.getElementById('tp').style.display='block';
+  const sys=`Твое имя: ${cfg.charName}. Имя собеседника: ${cfg.userName}. Инструкция: ${cfg.sysPrompt}`;
+  const hist=sl.map(m=>({role:m.role,content:m.variants[m.current]}));
+  const url='https://'+'gen.pollinations.ai'+'/v1/chat/completions';
+  try{
+    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.apiKey},body:JSON.stringify({model:cfg.model,messages:[{role:'system',content:sys},...hist.slice(-12)]})});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error?.message||'Ошибка '+r.status);
+    return d.choices?.[0]?.message?.content||'Пустой ответ.';
+  }finally{document.getElementById('tp').style.display='none'}
+}
 
-  function cancelEdit() {
-    editingIndex = -1;
-    renderMessages();
-  }
+async function send(){
+  const inp=document.getElementById('in'),t=inp.value.trim();
+  if(!t)return;
+  msgs.push({role:'user',variants:[t],current:0});
+  save();inp.value='';inp.style.height='auto';draw();
+  try{const rep=await ask(msgs);msgs.push({role:'assistant',variants:[rep],current:0})}
+  catch(e){msgs.push({role:'assistant',variants:['⚠️ '+e.message],current:0})}
+  save();draw();
+}
 
-  function saveEdit(idx) {
-    const newText = document.getElementById('edit-box-' + idx).value.trim();
-    if (newText) {
-      messages[idx].variants[messages[idx].current] = newText;
-      saveToStorage();
-    }
-    editingIndex = -1;
-    renderMessages();
-  }
+window.rg=async()=>{
+  const i=msgs.length-1;
+  if(i<0||msgs[i].role!=='assistant')return;
+  try{const rep=await ask(msgs.slice(0,i));msgs[i].variants.push(rep);msgs[i].current=msgs[i].variants.length-1;save();draw()}
+  catch(e){alert('Ошибка: '+e.message)}
+};
 
-  function deleteMsg(idx) {
-    if (confirm('Удалить это сообщение?')) {
-      messages.splice(idx, 1);
-      saveToStorage();
-      renderMessages();
-    }
-  }
-
-  function swipe(idx, dir) {
-    const m = messages[idx];
-    const next = m.current + dir;
-    if (next >= 0 && next < m.variants.length) {
-      m.current = next;
-      saveToStorage();
-      renderMessages();
-    }
-  }
-
-  function openSettings() {
-    document.getElementById('api-key').value = config.apiKey || '';
-    document.getElementById('model').value = config.model || 'openai/gpt-5.4-nano';
-    document.getElementById('char-name').value = config.charName;
-    document.getElementById('user-name').value = config.userName;
-    document.getElementById('sys-prompt').value = config.sysPrompt;
-    document.getElementById('settings-modal').style.display = 'flex';
-  }
-
-  function saveSettings() {
+document.getElementById('in').oninput=function(){this.style.height='auto';this.style.height=this.scrollHeight+'px'};
+document.getElementById('sb').onclick=send;
+document.getElementById('ob').onclick=()=>{
+  document.getElementById('ak').value=cfg.apiKey||'';
+  document.getElementById('ml').value=cfg.model||'openai/gpt-5.4-nano';
+  document.getElementById('cn').value=cfg.charName;
+  document.getElementById('un').value=cfg.userName;
+  document.getElementById('sp').value=cfg.sysPrompt;
+  document.getElementById('md').style.display='flex';
+};
+document.getElementById('sv').onclick=()=>{
+  cfg={apiKey:document.getElementById('ak').value.trim(),model:document.getElementById('ml').value,charName:document.getElementById('cn').value.trim()||'Найтмер',userName:document.getElementById('un').value.trim()||'Элизабет',sysPrompt:document.getElementById('sp').value.trim()};
+  localStorage.setItem('rp_config',JSON.stringify(cfg));
+  document.getElementById('hn').innerText=cfg.charName;
+  document.getElementById('md').style.display='none';
+};
+document.getElementById('cb').onclick=()=>{if(confirm('Очистить переписку?')){msgs=[];save();draw()}};
+document.getElementById('hn').innerText=cfg.charName;
+if(!cfg.apiKey)document.getElementById('ob').click();
+draw();
+</script>
+</body>
+</html>
