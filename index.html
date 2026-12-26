@@ -13,125 +13,124 @@ header{background:#1e1e1e;padding:12px 16px;display:flex;justify-content:space-b
 h1{font-size:17px}
 .st{font-size:12px;color:#4caf50}
 .hb button{background:none;border:none;color:#e0e0e0;font-size:20px;margin-left:12px;cursor:pointer}
-#box{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
-.w{display:flex;flex-direction:column;max-width:90%}
+#box{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.w{display:flex;flex-direction:column;max-width:85%}
 .w.u{align-self:flex-end;align-items:flex-end}
 .w.b{align-self:flex-start;align-items:flex-start}
-.m{padding:12px 15px;border-radius:16px;line-height:1.5;font-size:15px;white-space:pre-wrap;word-wrap:break-word;width:100%}
+.m{width:100%;padding:10px 14px;border-radius:16px;line-height:1.45;font-size:15px;white-space:pre-wrap;word-wrap:break-word}
 .w.u .m{background:#2b2347;border-bottom-right-radius:4px}
 .w.b .m{background:#242424;border-bottom-left-radius:4px}
-.ac{display:flex;gap:8px;align-items:center;margin-top:5px}
-.ac button{background:#1e1e1e;border:1px solid #333;color:#bdbdbd;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
-.ea{width:100%;min-width:260px;background:#2a2a2a;color:#e0e0e0;border:1px solid #7c4dff;border-radius:12px;padding:10px;font-size:15px;min-height:120px}
-.eb{display:flex;gap:8px;margin-top:6px}
-.eb button{padding:6px 12px;border-radius:8px;border:none;font-size:13px;color:#fff;background:#7c4dff}
-.eb .c{background:#333}
+.m em{color:#b39ddb;font-style:italic}
+.ac{display:flex;gap:6px;align-items:center;margin-top:4px}
+.ac button{background:#1e1e1e;border:1px solid #333;color:#9e9e9e;border-radius:8px;padding:3px 8px;font-size:12px;cursor:pointer}
+.eb{width:100%;min-width:250px;background:#2a2a2a;color:#e0e0e0;border:1px solid #7c4dff;border-radius:12px;padding:10px;font-size:15px;min-height:100px;outline:none}
+.bs{display:flex;gap:8px;margin-top:6px}
+.bs button{padding:6px 12px;border-radius:8px;border:none;font-size:13px;color:#fff;background:#7c4dff;cursor:pointer}
+.bs .c{background:#333}
 #tp{font-size:13px;color:#9e9e9e;padding:0 16px 8px;display:none}
 .ia{background:#1e1e1e;padding:10px 12px;display:flex;gap:8px;align-items:flex-end;border-top:1px solid #2c2c2c}
 #in{flex:1;background:#2a2a2a;color:#e0e0e0;border:none;border-radius:20px;padding:10px 16px;font-size:15px;resize:none;max-height:120px;outline:none}
-#sb{background:#7c4dff;color:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:18px;flex-shrink:0}
+#sb{background:#7c4dff;color:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer;flex-shrink:0}
 #md{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;justify-content:center;align-items:center;padding:16px;z-index:100}
-.mc{background:#1e1e1e;width:100%;max-width:450px;border-radius:16px;padding:20px;max-height:90dvh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-label{font-size:13px;color:#9e9e9e;margin-bottom:-6px}
-input,select,.mc textarea{width:100%;background:#2a2a2a;color:#e0e0e0;border:1px solid #3c3c3c;border-radius:10px;padding:10px;font-size:14px}
-.mc textarea{min-height:80px}
-.sv{background:#7c4dff;color:#fff;border:none;padding:12px;border-radius:10px;font-size:15px;font-weight:600}
+.mc{background:#1e1e1e;width:100%;max-width:450px;border-radius:16px;padding:20px;max-height:90dvh;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+label{font-size:13px;color:#9e9e9e;margin-bottom:-8px}
+input,select,.mc textarea{width:100%;background:#2a2a2a;color:#e0e0e0;border:1px solid #3c3c3c;border-radius:10px;padding:10px;font-size:14px;outline:none}
+.mc textarea{min-height:85px}
+.sv{background:#7c4dff;color:#fff;border:none;padding:12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
 <header>
-<div><h1 id="hn">Найтмер</h1><span class="st">● в сети</span></div>
-<div class="hb"><button onclick="clr()">🗑️</button><button onclick="opn()">⚙️</button></div>
+  <div><h1 id="hn">Найтмер</h1><span class="st">● в сети</span></div>
+  <div class="hb"><button onclick="clr()">🗑️</button><button onclick="opn()">⚙️</button></div>
 </header>
 <div id="box"></div>
-<div id="tp">Пишет пост...</div>
+<div id="tp">Пишет большой пост...</div>
 <div class="ia">
-<textarea id="in" rows="1" placeholder="Напишите действие или фразу..." oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
-<button id="sb" onclick="snd()">➤</button>
+  <textarea id="in" rows="1" placeholder="Напишите действие или фразу..." oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+  <button id="sb" onclick="snd()">➤</button>
 </div>
 <div id="md">
-<div class="mc">
-<h2>Настройки ролки</h2>
-<label>Ваш ключ Pollinations (sk_...)</label>
-<input type="password" id="ak" placeholder="sk_...">
-<label>Модель нейросети</label>
-<select id="ml">
-<option value="openai/gpt-5.4-nano">GPT-5.4 Nano (Быстрая бесплатная)</option>
-<option value="openai">OpenAI (Стандартная)</option>
-<option value="mistral">Mistral (Для длинных постов)</option>
-<option value="deepseek">DeepSeek (Подробная)</option>
-</select>
-<label>Имя персонажа</label><input type="text" id="cn">
-<label>Ваше имя</label><input type="text" id="un">
-<label>Характер и сюжет</label><textarea id="sp"></textarea>
-<label>Память о деталях (одежда, факты, события)</label>
-<textarea id="mm" placeholder="Вписывайте сюда важные мелочи, которые бот обязан помнить всегда..."></textarea>
-<button class="sv" onclick="sav()">Сохранить и закрыть</button>
-</div>
+  <div class="mc">
+    <h2>Настройки ролки</h2>
+    <label>Ваш ключ Pollinations (sk_...)</label>
+    <input type="password" id="ak" placeholder="Вставьте ключ sk_...">
+    <label>Модель нейросети</label>
+    <select id="ml">
+      <option value="openai/gpt-5.4-nano">GPT-5.4 Nano (Быстрая бесплатная)</option>
+      <option value="mistral">Mistral (Для длинных постов)</option>
+      <option value="openai">OpenAI (Стандартная)</option>
+      <option value="deepseek">DeepSeek (Подробная)</option>
+    </select>
+    <label>Имя персонажа</label><input type="text" id="cn">
+    <label>Ваше имя</label><input type="text" id="un">
+    <label>Характер и сюжет</label><textarea id="sp"></textarea>
+    <label>Память о деталях (что помнить всегда)</label>
+    <textarea id="mm" placeholder="Одежда, локация, предметы, договоренности..."></textarea>
+    <button class="sv" onclick="sav()">Сохранить и закрыть</button>
+  </div>
 </div>
 <script>
-let msgs=[],cfg={apiKey:'',model:'openai/gpt-5.4-nano',charName:'Найтмер',userName:'Элизабет',sysPrompt:'Хуманизированная версия персонажа. Атмосферная ролевая игра.',mem:''},ed=-1;
+let msgs=[],ed=-1,cfg={apiKey:'',model:'openai/gpt-5.4-nano',charName:'Найтмер',userName:'Элизабет',sysPrompt:'Ты отыгрываешь роль. Пиши большие, атмосферные посты как главы в книге. Выделяй действия звездочками *вот так*.',memory:''};
 try{
   let r=JSON.parse(localStorage.getItem('rp_messages'));
   if(Array.isArray(r))msgs=r.map(m=>Array.isArray(m.variants)?m:{role:m.role||'user',variants:[String(m.content||'')],current:0});
   let c=JSON.parse(localStorage.getItem('rp_config'));
   if(c&&typeof c==='object')cfg=Object.assign(cfg,c);
-}catch(e){localStorage.removeItem('rp_messages')}
-
-const save=()=>localStorage.setItem('rp_messages',JSON.stringify(msgs));
-const fmt=t=>String(t||'').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*/g,'');
-
-function draw(){
+}catch(e){localStorage.removeItem('rp_messages');msgs=[]}
+const svM=()=>localStorage.setItem('rp_messages',JSON.stringify(msgs));
+const fmt=t=>String(t||'').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*(.*?)\*/g,'<em>*$1*</em>');
+function drw(){
   const b=document.getElementById('box');b.innerHTML='';
   msgs.forEach((m,i)=>{
     const w=document.createElement('div');w.className='w '+(m.role==='user'?'u':'b');
     const txt=m.variants[m.current]||'';
     if(ed===i){
-      w.innerHTML=`<textarea class="ea" id="eb${i}">${txt}</textarea><div class="eb"><button onclick="se(${i})">Сохранить</button><button class="c" onclick="ed=-1;draw()">Отмена</button></div>`;
+      w.innerHTML=`<textarea class="eb" id="ed${i}">${txt}</textarea><div class="bs"><button onclick="svE(${i})">Сохранить</button><button class="c" onclick="ed=-1;drw()">Отмена</button></div>`;
     }else{
       const d=document.createElement('div');d.className='m';d.innerHTML=fmt(txt);w.appendChild(d);
       const a=document.createElement('div');a.className='ac';
       if(m.role==='assistant'&&m.variants.length>1){
-        a.innerHTML+=`<button onclick="sw(${i},-1)" ${m.current===0?'disabled':''}>◀</button><span style="font-size:12px;color:#9e9e9e">${m.current+1}/${m.variants.length}</span><button onclick="sw(${i},1)" ${m.current===m.variants.length-1?'disabled':''}>▶</button>`;
+        a.innerHTML+=`<button onclick="swp(${i},-1)" ${m.current===0?'disabled':''}>◀</button><span style="font-size:12px;color:#9e9e9e">${m.current+1}/${m.variants.length}</span><button onclick="swp(${i},1)" ${m.current===m.variants.length-1?'disabled':''}>▶</button>`;
       }
-      if(m.role==='assistant'&&i===msgs.length-1)a.innerHTML+=`<button onclick="rg()">🔄 Новый ответ</button>`;
-      a.innerHTML+=`<button onclick="ed=${i};draw()">✏️</button><button onclick="dl(${i})">✕</button>`;
+      if(m.role==='assistant'&&i===msgs.length-1)a.innerHTML+=`<button onclick="reg()">🔄 Новый ответ</button>`;
+      a.innerHTML+=`<button onclick="ed=${i};drw()">✏️</button><button onclick="del(${i})">✕</button>`;
       w.appendChild(a);
     }
     b.appendChild(w);
   });
   if(ed===-1)b.scrollTop=b.scrollHeight;
 }
-function se(i){const v=document.getElementById('eb'+i).value.trim();if(v){msgs[i].variants[msgs[i].current]=v;save()}ed=-1;draw()}
-function dl(i){if(confirm('Удалить пост?')){msgs.splice(i,1);save();draw()}}
-function sw(i,d){const n=msgs[i].current+d;if(n>=0&&n<msgs[i].variants.length){msgs[i].current=n;save();draw()}}
-function clr(){if(confirm('Очистить переписку?')){msgs=[];save();draw()}}
+function svE(i){const v=document.getElementById('ed'+i).value.trim();if(v){msgs[i].variants[msgs[i].current]=v;svM()}ed=-1;drw()}
+function del(i){if(confirm('Удалить этот пост?')){msgs.splice(i,1);svM();drw()}}
+function swp(i,d){const n=msgs[i].current+d;if(n>=0&&n<msgs[i].variants.length){msgs[i].current=n;svM();drw()}}
 function opn(){
   document.getElementById('ak').value=cfg.apiKey||'';
   document.getElementById('ml').value=cfg.model||'openai/gpt-5.4-nano';
   document.getElementById('cn').value=cfg.charName;
   document.getElementById('un').value=cfg.userName;
   document.getElementById('sp').value=cfg.sysPrompt;
-  document.getElementById('mm').value=cfg.mem||'';
+  document.getElementById('mm').value=cfg.memory||'';
   document.getElementById('md').style.display='flex';
 }
 function sav(){
-  cfg={apiKey:document.getElementById('ak').value.trim(),model:document.getElementById('ml').value,charName:document.getElementById('cn').value.trim()||'Найтмер',userName:document.getElementById('un').value.trim()||'Элизабет',sysPrompt:document.getElementById('sp').value.trim(),mem:document.getElementById('mm').value.trim()};
+  cfg={apiKey:document.getElementById('ak').value.trim(),model:document.getElementById('ml').value,charName:document.getElementById('cn').value.trim()||'Найтмер',userName:document.getElementById('un').value.trim()||'Элизабет',sysPrompt:document.getElementById('sp').value.trim(),memory:document.getElementById('mm').value.trim()};
   localStorage.setItem('rp_config',JSON.stringify(cfg));
   document.getElementById('hn').innerText=cfg.charName;
   document.getElementById('md').style.display='none';
 }
-async function ask(sl,oldText){
+function clr(){if(confirm('Очистить переписку?')){msgs=[];svM();drw()}}
+async function ask(sl,prv){
   document.getElementById('tp').style.display='block';
   const rnd=Math.floor(Math.random()*999999);
-  let memBlock=cfg.mem?`\nЗАКРЕПЛЕННАЯ ПАМЯТЬ (СТРОГО ПОМНИ ЭТИ ДЕТАЛИ):\n${cfg.mem}`:'';
-  let extra=oldText?`\nВАЖНО: Игроку не понравился прошлый ответ ("${oldText.slice(0,100)}..."). Придумай совершенно другой поворот сцены, другие действия и другие реплики!`:'';
-  const sys=`Ты пишешь художественную ролевую историю от третьего лица за персонажа ${cfg.charName}. Собеседник: ${cfg.userName}. Контекст и сюжет: ${cfg.sysPrompt}.${memBlock}\nПРАВИЛА ПАМЯТИ И СТИЛЯ:\n1. Идеально помни все мельчайшие детали из всей истории чата: кто где стоит или сидит, что держит в руках, во что одет, какие травмы, предметы, обещания и фразы были раньше. Никогда не противоречь предыдущим постам и не теряй логику.\n2. Пиши как в качественной книге: без звездочек (*), без жирного шрифта, чистым художественным текстом с абзацами и диалогами через тире.\n3. Пост должен быть очень большим, глубоким и развернутым — минимум 6–8 длинных абзацев с детальным описанием атмосферы, окружения, мыслей, эмоций и действий персонажа. Никогда не пиши действия и реплики за ${cfg.userName}.${extra}\n[ID:${rnd}]`;
+  const mem=cfg.memory?`\nВажные детали сюжета (помни всегда): ${cfg.memory}`:'';
+  const alt=prv?`\nИгроку не подошел прошлый вариант ("${prv.slice(0,80)}..."). Напиши другой вариант реакции и действий.`:'';
+  const sys=`Твое имя: ${cfg.charName}. Имя собеседника: ${cfg.userName}. Инструкция: ${cfg.sysPrompt}${mem}\nВнимательно помни все мельчайшие детали из прошлых сообщений (локацию, одежду, предметы, слова и действия) и не противоречь им.${alt}`;
   const all=sl.map(m=>({role:m.role,content:m.variants[m.current]}));
-  const hist=all.length>30?[all[0],...all.slice(-29)]:all;
+  const hst=all.length>30?[all[0],...all.slice(-29)]:all;
   const url='https://'+'gen.pollinations.ai'+'/v1/chat/completions';
   try{
-    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.apiKey},body:JSON.stringify({model:cfg.model,temperature:0.95,max_tokens:3500,seed:rnd,messages:[{role:'system',content:sys},...hist]})});
+    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.apiKey},body:JSON.stringify({model:cfg.model,seed:rnd,messages:[{role:'system',content:sys},...hst]})});
     const d=await r.json();
     if(!r.ok)throw new Error(d.error?.message||'Ошибка '+r.status);
     return d.choices?.[0]?.message?.content||'Пустой ответ.';
@@ -139,11 +138,20 @@ async function ask(sl,oldText){
 }
 async function snd(){
   const inp=document.getElementById('in'),t=inp.value.trim();if(!t)return;
-  msgs.push({role:'user',variants:[t],current:0});save();inp.value='';inp.style.height='auto';draw();
+  msgs.push({role:'user',variants:[t],current:0});svM();inp.value='';inp.style.height='auto';drw();
   try{const rep=await ask(msgs,'');msgs.push({role:'assistant',variants:[rep],current:0})}
   catch(e){msgs.push({role:'assistant',variants:['⚠️ '+e.message],current:0})}
-  save();draw();
+  svM();drw();
 }
-async function rg(){
+async function reg(){
   const i=msgs.length-1;if(i<0||msgs[i].role!=='assistant')return;
   const old=msgs[i].variants[msgs[i].current]||'';
+  try{const rep=await ask(msgs.slice(0,i),old);msgs[i].variants.push(rep);msgs[i].current=msgs[i].variants.length-1;svM();drw()}
+  catch(e){alert('Ошибка: '+e.message)}
+}
+document.getElementById('hn').innerText=cfg.charName;
+if(!cfg.apiKey)opn();
+drw();
+</script>
+</body>
+</html>
