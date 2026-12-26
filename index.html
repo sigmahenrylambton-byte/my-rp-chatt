@@ -20,7 +20,6 @@ h1{font-size:17px}
 .m{padding:12px 15px;border-radius:16px;line-height:1.5;font-size:15px;white-space:pre-wrap;word-wrap:break-word;width:100%}
 .w.u .m{background:#2b2347;border-bottom-right-radius:4px}
 .w.b .m{background:#242424;border-bottom-left-radius:4px}
-.m em{color:#b39ddb;font-style:italic}
 .ac{display:flex;gap:8px;align-items:center;margin-top:5px}
 .ac button{background:#1e1e1e;border:1px solid #333;color:#bdbdbd;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
 .ea{width:100%;min-width:260px;background:#2a2a2a;color:#e0e0e0;border:1px solid #7c4dff;border-radius:12px;padding:10px;font-size:15px;min-height:120px}
@@ -35,7 +34,7 @@ h1{font-size:17px}
 .mc{background:#1e1e1e;width:100%;max-width:450px;border-radius:16px;padding:20px;max-height:90dvh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
 label{font-size:13px;color:#9e9e9e;margin-bottom:-6px}
 input,select,.mc textarea{width:100%;background:#2a2a2a;color:#e0e0e0;border:1px solid #3c3c3c;border-radius:10px;padding:10px;font-size:14px}
-.mc textarea{min-height:90px}
+.mc textarea{min-height:80px}
 .sv{background:#7c4dff;color:#fff;border:none;padding:12px;border-radius:10px;font-size:15px;font-weight:600}
 </style>
 </head>
@@ -45,7 +44,7 @@ input,select,.mc textarea{width:100%;background:#2a2a2a;color:#e0e0e0;border:1px
 <div class="hb"><button onclick="clr()">🗑️</button><button onclick="opn()">⚙️</button></div>
 </header>
 <div id="box"></div>
-<div id="tp">Пишет большой пост...</div>
+<div id="tp">Пишет пост...</div>
 <div class="ia">
 <textarea id="in" rows="1" placeholder="Напишите действие или фразу..." oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
 <button id="sb" onclick="snd()">➤</button>
@@ -65,11 +64,13 @@ input,select,.mc textarea{width:100%;background:#2a2a2a;color:#e0e0e0;border:1px
 <label>Имя персонажа</label><input type="text" id="cn">
 <label>Ваше имя</label><input type="text" id="un">
 <label>Характер и сюжет</label><textarea id="sp"></textarea>
+<label>Память о деталях (одежда, факты, события)</label>
+<textarea id="mm" placeholder="Вписывайте сюда важные мелочи, которые бот обязан помнить всегда..."></textarea>
 <button class="sv" onclick="sav()">Сохранить и закрыть</button>
 </div>
 </div>
 <script>
-let msgs=[],cfg={apiKey:'',model:'openai/gpt-5.4-nano',charName:'Найтмер',userName:'Элизабет',sysPrompt:'Хуманизированная версия персонажа. Атмосферная ролевая игра.'},ed=-1;
+let msgs=[],cfg={apiKey:'',model:'openai/gpt-5.4-nano',charName:'Найтмер',userName:'Элизабет',sysPrompt:'Хуманизированная версия персонажа. Атмосферная ролевая игра.',mem:''},ed=-1;
 try{
   let r=JSON.parse(localStorage.getItem('rp_messages'));
   if(Array.isArray(r))msgs=r.map(m=>Array.isArray(m.variants)?m:{role:m.role||'user',variants:[String(m.content||'')],current:0});
@@ -78,7 +79,7 @@ try{
 }catch(e){localStorage.removeItem('rp_messages')}
 
 const save=()=>localStorage.setItem('rp_messages',JSON.stringify(msgs));
-const fmt=t=>String(t||'').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/\*(.*?)\*/g,'<em>*$1*</em>');
+const fmt=t=>String(t||'').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*/g,'');
 
 function draw(){
   const b=document.getElementById('box');b.innerHTML='';
@@ -111,10 +112,11 @@ function opn(){
   document.getElementById('cn').value=cfg.charName;
   document.getElementById('un').value=cfg.userName;
   document.getElementById('sp').value=cfg.sysPrompt;
+  document.getElementById('mm').value=cfg.mem||'';
   document.getElementById('md').style.display='flex';
 }
 function sav(){
-  cfg={apiKey:document.getElementById('ak').value.trim(),model:document.getElementById('ml').value,charName:document.getElementById('cn').value.trim()||'Найтмер',userName:document.getElementById('un').value.trim()||'Элизабет',sysPrompt:document.getElementById('sp').value.trim()};
+  cfg={apiKey:document.getElementById('ak').value.trim(),model:document.getElementById('ml').value,charName:document.getElementById('cn').value.trim()||'Найтмер',userName:document.getElementById('un').value.trim()||'Элизабет',sysPrompt:document.getElementById('sp').value.trim(),mem:document.getElementById('mm').value.trim()};
   localStorage.setItem('rp_config',JSON.stringify(cfg));
   document.getElementById('hn').innerText=cfg.charName;
   document.getElementById('md').style.display='none';
@@ -122,12 +124,14 @@ function sav(){
 async function ask(sl,oldText){
   document.getElementById('tp').style.display='block';
   const rnd=Math.floor(Math.random()*999999);
-  let extra=oldText?`\nВАЖНО: Игроку НЕ понравился предыдущий вариант ответа ("${oldText.slice(0,120)}..."). Напиши СОВЕРШЕННО ДРУГОЙ, новый вариант реакции, с другими действиями, интонацией и репликами!`:'';
-  const sys=`Ты отыгрываешь персонажа по имени ${cfg.charName}. Собеседник: ${cfg.userName}. Сюжет и детали: ${cfg.sysPrompt}.\nОБЯЗАТЕЛЬНЫЕ ПРАВИЛА ФОРМАТА:\n1. Пиши ОЧЕНЬ БОЛЬШИЕ, длинные, литературные посты (минимум 6–8 развернутых абзацев, как полноценная глава из книги). Никогда не пиши коротко!\n2. Подробно описывай атмосферу вокруг, запахи, свет, внутренние мысли персонажа, его мимику, жесты, позу и эмоции.\n3. Выделяй действия звездочками *вот так*, а реплики пиши через длинное тире.\n4. Никогда не пиши действия и слова за ${cfg.userName}.${extra}\n[Вариант #${rnd}]`;
-  const hist=sl.map(m=>({role:m.role,content:m.variants[m.current]}));
+  let memBlock=cfg.mem?`\nЗАКРЕПЛЕННАЯ ПАМЯТЬ (СТРОГО ПОМНИ ЭТИ ДЕТАЛИ):\n${cfg.mem}`:'';
+  let extra=oldText?`\nВАЖНО: Игроку не понравился прошлый ответ ("${oldText.slice(0,100)}..."). Придумай совершенно другой поворот сцены, другие действия и другие реплики!`:'';
+  const sys=`Ты пишешь художественную ролевую историю от третьего лица за персонажа ${cfg.charName}. Собеседник: ${cfg.userName}. Контекст и сюжет: ${cfg.sysPrompt}.${memBlock}\nПРАВИЛА ПАМЯТИ И СТИЛЯ:\n1. Идеально помни все мельчайшие детали из всей истории чата: кто где стоит или сидит, что держит в руках, во что одет, какие травмы, предметы, обещания и фразы были раньше. Никогда не противоречь предыдущим постам и не теряй логику.\n2. Пиши как в качественной книге: без звездочек (*), без жирного шрифта, чистым художественным текстом с абзацами и диалогами через тире.\n3. Пост должен быть очень большим, глубоким и развернутым — минимум 6–8 длинных абзацев с детальным описанием атмосферы, окружения, мыслей, эмоций и действий персонажа. Никогда не пиши действия и реплики за ${cfg.userName}.${extra}\n[ID:${rnd}]`;
+  const all=sl.map(m=>({role:m.role,content:m.variants[m.current]}));
+  const hist=all.length>30?[all[0],...all.slice(-29)]:all;
   const url='https://'+'gen.pollinations.ai'+'/v1/chat/completions';
   try{
-    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.apiKey},body:JSON.stringify({model:cfg.model,temperature:0.95,max_tokens:2500,seed:rnd,messages:[{role:'system',content:sys},...hist.slice(-12)]})});
+    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.apiKey},body:JSON.stringify({model:cfg.model,temperature:0.95,max_tokens:3500,seed:rnd,messages:[{role:'system',content:sys},...hist]})});
     const d=await r.json();
     if(!r.ok)throw new Error(d.error?.message||'Ошибка '+r.status);
     return d.choices?.[0]?.message?.content||'Пустой ответ.';
@@ -143,12 +147,3 @@ async function snd(){
 async function rg(){
   const i=msgs.length-1;if(i<0||msgs[i].role!=='assistant')return;
   const old=msgs[i].variants[msgs[i].current]||'';
-  try{const rep=await ask(msgs.slice(0,i),old);msgs[i].variants.push(rep);msgs[i].current=msgs[i].variants.length-1;save();draw()}
-  catch(e){alert('Ошибка: '+e.message)}
-}
-document.getElementById('hn').innerText=cfg.charName;
-if(!cfg.apiKey)opn();
-draw();
-</script>
-</body>
-</html>
