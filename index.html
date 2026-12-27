@@ -1,192 +1,78 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RP Чат</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #141417; color: #f1f1f4; display: flex; flex-direction: column; height: 100dvh; }
-    header { background: #1e1e24; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2c2c35; }
-    .char-info h2 { font-size: 17px; font-weight: 600; }
-    .status { font-size: 12px; color: #4ade80; }
-    .header-btns button { background: none; border: none; color: #a1a1aa; font-size: 20px; margin-left: 12px; cursor: pointer; }
-    #chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-    .msg { max-width: 88%; padding: 12px 15px; border-radius: 16px; line-height: 1.55; font-size: 15px; white-space: pre-wrap; word-wrap: break-word; }
-    .bot { background: #23232b; align-self: flex-start; border-bottom-left-radius: 4px; }
-    .user { background: #3b3355; align-self: flex-end; border-bottom-right-radius: 4px; }
-    .actions { display: flex; gap: 8px; margin-top: 8px; }
-    .actions button { background: #2e2e38; border: none; color: #d4d4d8; padding: 4px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; }
-    footer { background: #1e1e24; padding: 10px 12px; display: flex; gap: 8px; border-top: 1px solid #2c2c35; }
-    textarea { flex: 1; background: #2a2a34; border: none; border-radius: 18px; padding: 10px 14px; color: #fff; font-size: 15px; resize: none; max-height: 120px; outline: none; }
-    #send { background: #7c3aed; border: none; color: #fff; width: 42px; height: 42px; border-radius: 50%; font-size: 18px; cursor: pointer; flex-shrink: 0; }
-    #modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); justify-content: center; align-items: center; padding: 16px; z-index: 10; }
-    .modal-box { background: #1e1e24; width: 100%; max-width: 440px; border-radius: 18px; padding: 20px; max-height: 90dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-    .modal-box label { font-size: 13px; color: #a1a1aa; }
-    .modal-box input, .modal-box select, .modal-box textarea { width: 100%; background: #2a2a34; border: 1px solid #3f3f4e; border-radius: 10px; padding: 10px; color: #fff; font-size: 14px; }
-    .save-btn { background: #7c3aed; border: none; color: #fff; padding: 12px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 6px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>RP Chat</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#121212;color:#e0e0e0;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{background:#1e1e1e;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2c2c2c}
+h1{font-size:17px}.st{font-size:12px;color:#4caf50}.hb button{background:none;border:none;color:#e0e0e0;font-size:20px;margin-left:12px}
+#box{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.w{display:flex;flex-direction:column;max-width:94%}.w.u{align-self:flex-end;align-items:flex-end}.w.b{align-self:flex-start;align-items:flex-start}
+.m{width:100%;padding:12px 15px;border-radius:16px;line-height:1.55;font-size:15px;white-space:pre-wrap;word-wrap:break-word}
+.w.u .m{background:#2b2347;border-bottom-right-radius:4px}.w.b .m{background:#242424;border-bottom-left-radius:4px}.m em{color:#b39ddb;font-style:italic}
+.ac{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px}
+.ac button{background:#1e1e1e;border:1px solid #333;color:#bdbdbd;border-radius:8px;padding:4px 9px;font-size:12px}
+.eb{width:100%;min-width:250px;background:#2a2a2a;color:#e0e0e0;border:1px solid #7c4dff;border-radius:12px;padding:10px;font-size:15px;min-height:110px}
+.bs{display:flex;gap:8px;margin-top:6px}.bs button{padding:6px 12px;border-radius:8px;border:none;font-size:13px;color:#fff;background:#7c4dff}.bs .c{background:#333}
+#tp{font-size:13px;color:#9e9e9e;padding:0 16px 8px;display:none}
+.ia{background:#1e1e1e;padding:10px 12px;display:flex;gap:8px;align-items:flex-end;border-top:1px solid #2c2c2c}
+#in{flex:1;background:#2a2a2a;color:#e0e0e0;border:none;border-radius:20px;padding:10px 16px;font-size:15px;resize:none;max-height:120px;outline:none}
+#sb{background:#7c4dff;color:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:18px;flex-shrink:0}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;justify-content:center;align-items:center;padding:16px;z-index:100}
+.mc{background:#1e1e1e;width:100%;max-width:450px;border-radius:16px;padding:20px;max-height:90dvh;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+label{font-size:13px;color:#9e9e9e;margin-bottom:-8px}input,select,.mc textarea{width:100%;background:#2a2a2a;color:#e0e0e0;border:1px solid #3c3c3c;border-radius:10px;padding:10px;font-size:14px}.mc textarea{min-height:80px}
+.sv{background:#7c4dff;color:#fff;border:none;padding:12px;border-radius:10px;font-size:15px;font-weight:600}
+</style>
 </head>
 <body>
-  <header>
-    <div class="char-info">
-      <h2 id="charTitle">Найтмер</h2>
-      <div class="status">● в сети (Без ключа)</div>
-    </div>
-    <div class="header-btns">
-      <button id="clearBtn" title="Очистить чат">🗑️</button>
-      <button id="settingsBtn" title="Настройки">⚙️</button>
-    </div>
-  </header>
-
-  <div id="chat"></div>
-
-  <footer>
-    <textarea id="input" rows="1" placeholder="Напишите действие..."></textarea>
-    <button id="send">➤</button>
-  </footer>
-
-  <div id="modal">
-    <div class="modal-box">
-      <h3>Настройки (Бесплатно без ключа)</h3>
-
-      <label>Модель</label>
-      <select id="model">
-        <option value="openai">OpenAI (Сбалансированная)</option>
-        <option value="mistral">Mistral (Живой диалог)</option>
-        <option value="deepseek">DeepSeek (Длинный сюжет)</option>
-        <option value="qwen">Qwen (Хороший русский)</option>
-      </select>
-
-      <label>Имя персонажа</label>
-      <input type="text" id="charName" value="Найтмер" />
-
-      <label>Описание персонажа и фандома</label>
-      <textarea id="charPrompt" rows="4" placeholder="Опишите характер, внешность, мир..."></textarea>
-
-      <label>Память о деталях</label>
-      <textarea id="memory" rows="3" placeholder="Важные события сюжета..."></textarea>
-
-      <button class="save-btn" id="saveSettings">Сохранить</button>
-    </div>
-  </div>
-
-  <script>
-    const chatEl = document.getElementById("chat");
-    const inputEl = document.getElementById("input");
-    const modal = document.getElementById("modal");
-
-    let state = JSON.parse(localStorage.getItem("rp_nokey_state") || "{}");
-    state.model = state.model || "openai";
-    state.charName = state.charName || "Найтмер";
-    state.charPrompt = state.charPrompt || "";
-    state.memory = state.memory || "";
-    state.messages = state.messages || [];
-
-    function saveState() {
-      localStorage.setItem("rp_nokey_state", JSON.stringify(state));
-      document.getElementById("charTitle").textContent = state.charName;
-    }
-
-    function render() {
-      chatEl.innerHTML = "";
-      state.messages.forEach((m, idx) => {
-        const div = document.createElement("div");
-        div.className = "msg " + (m.role === "user" ? "user" : "bot");
-        div.textContent = m.content;
-        if (m.role === "assistant") {
-          const act = document.createElement("div");
-          act.className = "actions";
-          const cont = document.createElement("button");
-          cont.textContent = "+ Дописать";
-          cont.onclick = () => generate(true);
-          const del = document.createElement("button");
-          del.textContent = "✕";
-          del.onclick = () => { state.messages.splice(idx, 1); saveState(); render(); };
-          act.append(cont, del);
-          div.appendChild(act);
-        }
-        chatEl.appendChild(div);
-      });
-      chatEl.scrollTop = chatEl.scrollHeight;
-    }
-
-    async function generate(isContinue = false) {
-      const systemPrompt = `Ты ведешь текстовую ролевую игру (РП) на русском языке от лица персонажа: ${state.charName}.
-Описание: ${state.charPrompt}
-Память о деталях: ${state.memory}
-Правила: Пиши большие, атмосферные, подробные литературные посты (минимум 3-4 абзаца). Описывай действия, эмоции, мысли и окружение. Не пиши действия за игрока.`;
-
-      const recentHistory = state.messages.slice(-14);
-      const apiMessages = [{ role: "system", content: systemPrompt }, ...recentHistory];
-      if (isContinue) apiMessages.push({ role: "user", content: "Продолжи с того же места, распиши сцену подробнее." });
-
-      const loading = document.createElement("div");
-      loading.className = "msg bot";
-      loading.textContent = "Печатает...";
-      chatEl.appendChild(loading);
-      chatEl.scrollTop = chatEl.scrollHeight;
-
-      try {
-        const res = await fetch("https://pollinations.ai", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            model: state.model,
-            messages: apiMessages,
-            seed: Math.floor(Math.random() * 100000)
-          })
-        });
-        if (!res.ok) throw new Error("Сервер занят (" + res.status + ")");
-        const data = await res.json();
-        loading.remove();
-        const reply = data.choices[0].message.content;
-        if (isContinue && state.messages.length && state.messages[state.messages.length - 1].role === "assistant") {
-          state.messages[state.messages.length - 1].content += "\n\n" + reply;
-        } else {
-          state.messages.push({ role: "assistant", content: reply });
-        }
-        saveState();
-        render();
-      } catch (e) {
-        loading.textContent = "Ошибка: " + e.message + " — попробуйте нажать отправить еще раз или сменить модель в ⚙️.";
-      }
-    }
-
-    document.getElementById("send").onclick = () => {
-      const text = inputEl.value.trim();
-      if (!text) return;
-      state.messages.push({ role: "user", content: text });
-      inputEl.value = "";
-      saveState();
-      render();
-      generate(false);
-    };
-
-    document.getElementById("settingsBtn").onclick = () => {
-      document.getElementById("model").value = state.model;
-      document.getElementById("charName").value = state.charName;
-      document.getElementById("charPrompt").value = state.charPrompt;
-      document.getElementById("memory").value = state.memory;
-      modal.style.display = "flex";
-    };
-
-    document.getElementById("saveSettings").onclick = () => {
-      state.model = document.getElementById("model").value;
-      state.charName = document.getElementById("charName").value.trim() || "Персонаж";
-      state.charPrompt = document.getElementById("charPrompt").value;
-      state.memory = document.getElementById("memory").value;
-      saveState();
-      modal.style.display = "none";
-    };
-
-    document.getElementById("clearBtn").onclick = () => {
-      if (confirm("Очистить переписку?")) { state.messages = []; saveState(); render(); }
-    };
-
-    modal.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
-    saveState();
-    render();
-  </script>
+<header><div><h1 id="hn">Найтмер</h1><span class="st">● в сети</span></div><div class="hb"><button onclick="clr()">🗑️</button><button onclick="opn()">⚙️</button></div></header>
+<div id="box"></div><div id="tp">Пишет главу...</div>
+<div class="ia"><textarea id="in" rows="1" placeholder="Напишите действие..." oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea><button id="sb" onclick="snd()">➤</button></div>
+<div id="md"><div class="mc">
+<h2>Настройки</h2>
+<label>Ключ Pollinations (sk_...)</label><input type="password" id="ak">
+<label>Модель</label><select id="ml"><option value="openai">OpenAI (Длинные главы)</option><option value="deepseek">DeepSeek (Глубокая)</option><option value="mistral">Mistral</option><option value="openai/gpt-5.4-nano">Nano (Быстрая)</option></select>
+<label>Имя персонажа</label><input type="text" id="cn"><label>Ваше имя</label><input type="text" id="un">
+<label>Характер и сюжет</label><textarea id="sp"></textarea>
+<label>Память о деталях</label><textarea id="mm"></textarea>
+<button class="sv" onclick="sav()">Сохранить</button>
+</div></div>
+<script>
+let msgs=[],ed=-1,cfg={apiKey:'',model:'openai',charName:'Найтмер',userName:'Элизабет',sysPrompt:'Пиши огромные посты как главы в книге.',memory:''};
+try{let r=JSON.parse(localStorage.getItem('rp_messages'));if(Array.isArray(r))msgs=r.map(m=>Array.isArray(m.variants)?m:{role:m.role||'user',variants:[String(m.content||'')],current:0});let c=JSON.parse(localStorage.getItem('rp_config'));if(c&&typeof c==='object')cfg=Object.assign(cfg,c)}catch(e){localStorage.removeItem('rp_messages')}
+const svM=()=>localStorage.setItem('rp_messages',JSON.stringify(msgs)),fmt=t=>String(t||'').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*(.*?)\*/g,'<em>*$1*</em>');
+function drw(){
+const b=document.getElementById('box');b.innerHTML='';
+msgs.forEach((m,i)=>{
+const w=document.createElement('div');w.className='w '+(m.role==='user'?'u':'b');const txt=m.variants[m.current]||'';
+if(ed===i){w.innerHTML=`<textarea class="eb" id="ed${i}">${txt}</textarea><div class="bs"><button onclick="svE(${i})">Сохранить</button><button class="c" onclick="ed=-1;drw()">Отмена</button></div>`}
+else{
+const d=document.createElement('div');d.className='m';d.innerHTML=fmt(txt);w.appendChild(d);const a=document.createElement('div');a.className='ac';
+if(m.role==='assistant'&&m.variants.length>1)a.innerHTML+=`<button onclick="swp(${i},-1)" ${m.current===0?'disabled':''}>◀</button><span style="font-size:12px;color:#9e9e9e">${m.current+1}/${m.variants.length}</span><button onclick="swp(${i},1)" ${m.current===m.variants.length-1?'disabled':''}>▶</button>`;
+if(m.role==='assistant'&&i===msgs.length-1)a.innerHTML+=`<button onclick="reg()">🔄 Новый</button><button onclick="cnt()">➕ Дописать</button>`;
+a.innerHTML+=`<button onclick="ed=${i};drw()">✏️</button><button onclick="del(${i})">✕</button>`;w.appendChild(a);
+}b.appendChild(w)});if(ed===-1)b.scrollTop=b.scrollHeight}
+function svE(i){const v=document.getElementById('ed'+i).value.trim();if(v){msgs[i].variants[msgs[i].current]=v;svM()}ed=-1;drw()}
+function del(i){if(confirm('Удалить?')){msgs.splice(i,1);svM();drw()}}
+function swp(i,d){const n=msgs[i].current+d;if(n>=0&&n<msgs[i].variants.length){msgs[i].current=n;svM();drw()}}
+function opn(){document.getElementById('ak').value=cfg.apiKey||'';document.getElementById('ml').value=cfg.model||'openai';document.getElementById('cn').value=cfg.charName;document.getElementById('un').value=cfg.userName;document.getElementById('sp').value=cfg.sysPrompt;document.getElementById('mm').value=cfg.memory||'';document.getElementById('md').style.display='flex'}
+function sav(){cfg={apiKey:document.getElementById('ak').value.trim(),model:document.getElementById('ml').value,charName:document.getElementById('cn').value.trim()||'Найтмер',userName:document.getElementById('un').value.trim()||'Элизабет',sysPrompt:document.getElementById('sp').value.trim(),memory:document.getElementById('mm').value.trim()};localStorage.setItem('rp_config',JSON.stringify(cfg));document.getElementById('hn').innerText=cfg.charName;document.getElementById('md').style.display='none'}
+function clr(){if(confirm('Очистить?')){msgs=[];svM();drw()}}
+async function ask(sl,prv,cont){
+document.getElementById('tp').style.display='block';const rnd=Math.floor(Math.random()*999999);
+const mem=cfg.memory?`\nПАМЯТЬ: ${cfg.memory}`:'',alt=prv?`\nНапиши другой вариант сцены ("${prv.slice(0,50)}...").`:'',cnd=cont?`\nПродолжи текст с того же места еще на 6-8 больших абзацев:\n"${cont.slice(-250)}"`:'';
+const sys=`Ты писатель художественной прозы. Роль: ${cfg.charName}. Собеседник: ${cfg.userName}. Сюжет: ${cfg.sysPrompt}${mem}\nЗАПРЕТ НА МАЛОСТРОЧКУ: Категорически запрещены короткие абзацы в 1-3 строчки! Каждый абзац должен состоять минимум из 5-8 длинных предложений. Напиши 8-12 массивных абзацев (от 1000 слов) с описанием мыслей, эмоций, мимики и атмосферы. Помни все мелкие детали. Не пиши за ${cfg.userName}.${alt}${cnd}`;
+const all=sl.map(m=>({role:m.role,content:m.variants[m.current]})),hst=all.length>30?[all[0],...all.slice(-29)]:all,url='https://'+'gen.pollinations.ai'+'/v1/chat/completions';
+try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.apiKey},body:JSON.stringify({model:cfg.model,max_tokens:8000,temperature:0.88,seed:rnd,messages:[{role:'system',content:sys},...hst]})});const d=await r.json();if(!r.ok)throw new Error(d.error?.message||'Ошибка '+r.status);return d.choices?.[0]?.message?.content||'Пусто'}finally{document.getElementById('tp').style.display='none'}}
+async function snd(){const inp=document.getElementById('in'),t=inp.value.trim();if(!t)return;msgs.push({role:'user',variants:[t],current:0});svM();inp.value='';inp.style.height='auto';drw();try{const rep=await ask(msgs,'','');msgs.push({role:'assistant',variants:[rep],current:0})}catch(e){msgs.push({role:'assistant',variants:['⚠️ '+e.message],current:0})}svM();drw()}
+async function reg(){const i=msgs.length-1;if(i<0||msgs[i].role!=='assistant')return;const old=msgs[i].variants[msgs[i].current]||'';try{const rep=await ask(msgs.slice(0,i),old,'');msgs[i].variants.push(rep);msgs[i].current=msgs[i].variants.length-1;svM();drw()}catch(e){alert(e.message)}}
+async function cnt(){const i=msgs.length-1;if(i<0||msgs[i].role!=='assistant')return;const cur=msgs[i].variants[msgs[i].current]||'';try{const add=await ask(msgs.slice(0,i),'',cur);msgs[i].variants[msgs[i].current]=cur+'\n\n'+add;svM();drw()}catch(e){alert(e.message)}}
+document.getElementById('hn').innerText=cfg.charName;if(!cfg.apiKey)opn();drw();
+</script>
 </body>
 </html>
